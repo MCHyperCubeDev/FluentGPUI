@@ -2,6 +2,7 @@
 pub mod components;
 pub mod containers;
 pub mod controls;
+pub mod ink;
 pub mod layout;
 pub mod material;
 pub mod navigation;

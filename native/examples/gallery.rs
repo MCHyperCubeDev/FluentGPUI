@@ -16,6 +16,7 @@ use select::{SearchableVec, Select, SelectState};
 use slider::{Slider, SliderEvent, SliderState};
 
 struct Gallery {
+    ink: Entity<fluent_gpui::ink::InkCanvas>,
     dark: bool,
     checked: bool,
     radio: usize,
@@ -47,6 +48,7 @@ impl Gallery {
             cx.subscribe(&slider, |_, _, _: &SliderEvent, cx| cx.notify()),
         ];
         Self {
+            ink: cx.new(|_| fluent_gpui::ink::InkCanvas::new()),
             dark: false,
             checked: false,
             radio: 0,
@@ -176,7 +178,10 @@ impl Render for Gallery {
         let content = match self.tab {
             0 => input_panel,
             1 => selection_panel,
-            _ => pickers_panel,
+            2 => pickers_panel,
+            _ => stack_panel(Orientation::Vertical, 8.)
+                .child(fluent_gpui::ink::toolbar(&self.ink))
+                .child(self.ink.clone()),
         };
         let main =
             stack_panel(Orientation::Vertical, 16.)
@@ -198,6 +203,7 @@ impl Render for Gallery {
                         .child(tab::Tab::new().label("输入"))
                         .child(tab::Tab::new().label("选择"))
                         .child(tab::Tab::new().label("日期与颜色"))
+                        .child(tab::Tab::new().label("手写"))
                         .on_click(cx.listener(|view, value: &usize, _, cx| {
                             view.tab = *value;
                             cx.notify()

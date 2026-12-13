@@ -14,6 +14,8 @@ implemented = {
     'Canvas': 'layout::canvas / canvas_item', 'ContentPresenter': 'layout::content_presenter',
 }
 adapted = {
+    'InkCanvas':'ink::InkCanvas (mouse drawing, pen pressure/recognition pending)',
+    'InkToolbar':'ink::toolbar (undo/redo/clear, pen selection pending)',
     'AppBarButton':'components::AppBarButton', 'AppBarToggleButton':'components::AppBarToggleButton',
     'AppBarSeparator':'layout::separator', 'CommandBar':'containers::command_bar (overflow menu pending)',
     'CommandBarFlyout':'controls::popover / command_bar', 'SplitButton':'containers::SplitButton',

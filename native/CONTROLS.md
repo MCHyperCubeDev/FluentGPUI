@@ -60,8 +60,8 @@
 | InfoBadge | 原生对应项 | pickers::info_badge |
 | InfoBar | 原生对应项 | InfoBar |
 | InfoBarPanel | 原生对应项 | containers::info_bar_panel |
-| InkCanvas | 待移植 | — |
-| InkToolbar | 待移植 | — |
+| InkCanvas | 原生对应项 | ink::InkCanvas (mouse drawing, pen pressure/recognition pending) |
+| InkToolbar | 原生对应项 | ink::toolbar (undo/redo/clear, pen selection pending) |
 | InkToolbarToolButton | 待移植 | — |
 | ItemContainer | 原生对应项 | ItemContainer |
 | ItemsControl | 原生对应项 | containers::items_control |
@@ -140,4 +140,4 @@
 | VirtualizingUniformGrid | 原生对应项 | gpui::uniform_list (row virtualization, grid adapter pending) |
 | WrapPanel | 原生基础 | wrap_panel |
 
-共 132 个 Vue 文件。原生基础 11，原生对应项 85，待移植 36。
+共 132 个 Vue 文件。原生基础 11，原生对应项 87，待移植 34。
