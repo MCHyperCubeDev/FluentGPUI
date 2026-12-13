@@ -1,0 +1,5 @@
+{
+  "revision": "5ee6148b144d8c4236fae112c350e43730bb3f9b",
+  "source_directory": "src/components",
+  "purpose": "Original Vue behavior snapshot used by native feature and trace comparisons"
+}

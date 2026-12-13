@@ -116,7 +116,14 @@ function inventory(name) {
 }
 export function generate() {
   const controls=fs.readdirSync(path.join(root,'src/components')).filter(f=>f.endsWith('.vue')).sort().map(f=>inventory(f.slice(0,-4)));
-  const baseline=execFileSync('git',['log','-1','--format=%H','--','src/components'],{cwd:root,encoding:'utf8'}).trim();
+  const baseline=JSON.parse(fs.readFileSync(path.join(root,'native/specs/baseline.json'),'utf8')).revision;
+  execFileSync('git',['rev-parse','--verify',`${baseline}^{commit}`],{cwd:root,stdio:'pipe'});
+  for(const control of controls) {
+    const original=execFileSync('git',['show',`${baseline}:${control.source}`],{cwd:root});
+    if(createHash('sha256').update(original).digest('hex')!==control.sha256) {
+      throw new Error(`${control.source} differs from baseline ${baseline}. Review the source change and update native/specs/baseline.json to its verified commit before regenerating contracts.`);
+    }
+  }
   const data={schema:1,baseline,note:'Static source inventory. Inherited/imported contracts and runtime semantics require manual review. This is not a migration completion report.',controls};
   const lines=['# 原 Vue 控件特性索引','',`源码基线提交为 \`${baseline}\`，共 ${controls.length} 个 Vue 文件。`,'',
     '此索引由 AST 提取，记录源码中声明的属性、默认表达式、事件、公开成员和模板输入处理器。默认值为源码表达式，不能全部视为运行时解析结果。继承属性、导入的属性对象、运行时绑定和具体状态机需继续人工核对。此索引不代表 Rust 已复刻这些特性。','',
