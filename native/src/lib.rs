@@ -1,4 +1,12 @@
 //! Fluent controls composed from GPUI elements. State belongs to the parent view.
+pub mod components;
+pub mod containers;
+pub mod controls;
+pub mod layout;
+pub mod material;
+pub mod navigation;
+pub mod pickers;
+pub use controls::init;
 mod markup;
 mod progress;
 mod theme;

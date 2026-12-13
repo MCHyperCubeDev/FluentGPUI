@@ -55,3 +55,10 @@ The eleven WAVs in `src/assets/Sounds` contain the original mono, 48 kHz,
 16-bit PCM samples from [Microsoft UI XAML](https://github.com/microsoft/microsoft-ui-xaml/tree/ce0653ba2b8b2ec1094f2a3eef2f7c506ff13bda/dxaml/xcp/dxaml/sounds),
 with RIFF/WAVE headers added for Web Audio. Copyright (c) Microsoft
 Corporation. See [WinUI.LICENSE.txt](docs/WinUI.LICENSE.txt) (MIT).
+
+## Native GPUI components
+
+The Rust native library depends on gpui-component 0.5.1 and gpui-component-assets
+0.5.1 by Longbridge (https://github.com/longbridge/gpui-component), distributed
+under Apache-2.0. The assets package bundles Lucide icons under the ISC license.
+Dependency source and license files are available in the upstream packages.

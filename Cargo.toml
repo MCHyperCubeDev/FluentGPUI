@@ -13,6 +13,9 @@ path = "native/examples/gallery.rs"
 
 [dependencies]
 gpui = "0.2.2"
+gpui-component = "=0.5.1"
+gpui-component-assets = "=0.5.1"
+raw-window-handle = "0.6"
 # GPUI 0.2.2 depends on xattr 0.2, which uses ENOATTR removed in libc 0.2.190.
 libc = "=0.2.189"
 roxmltree = "0.21"
