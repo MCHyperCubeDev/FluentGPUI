@@ -10,7 +10,7 @@ cargo test --locked --lib
 cargo run --locked --example gallery
 ```
 
-示例启动后，点“增加 10%”更新进度，切换深色模式应保留进度。点 XAML 中的“全部完成”后，进度应为 100%，增加按钮禁用。点“重置”后应回到 0%，重置按钮禁用。
+示例的“源码行为”页展示 CheckBox、ToggleButton 和 ToggleSwitch 的本项目实现及事件日志。检查三态循环、禁用时的用户输入、程序设值和 Space 释放行为。具体覆盖范围及尚未实现的特性见 [BEHAVIOR](BEHAVIOR.md)。
 
 ## 从 Vue 迁移
 
@@ -39,6 +39,6 @@ cargo run --locked --example gallery
 
 例如，创建 `cx.new(|cx| controls::TextBox::state(window, cx))`，渲染 `controls::TextBox::view(&state)`，用 `cx.subscribe` 订阅 `controls::input::InputEvent`。滑块、日期、颜色、列表、表格和树也通过各自 State 与事件类型保存状态。
 
-Gallery 提供输入、选择、日期与颜色三个页面，并展示分页、评分、时间、展开区域、对话框和浮出层。状态会保留到切换回原页面。材质选择显示宿主调用结果，方便区分生效和回退。
+Gallery 提供输入、选择、日期与颜色、源码行为和手写五个页面，并展示分页、评分、时间、展开区域、对话框和浮出层。状态会保留到切换回原页面。材质选择显示宿主调用结果，方便区分生效和回退。
 
 原 Vue 源码、npm 包及构建流程保持独立。
