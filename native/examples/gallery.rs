@@ -1,5 +1,6 @@
 use button::{Button, ButtonVariants};
 use date_picker::{DatePicker, DatePickerState};
+use fluent_gpui::selection;
 use fluent_gpui::{
     Orientation, TextStyle, Theme,
     controls::*,
@@ -17,6 +18,11 @@ use slider::{Slider, SliderEvent, SliderState};
 
 struct Gallery {
     ink: Entity<fluent_gpui::ink::InkCanvas>,
+    source_checkbox: Entity<selection::CheckBox>,
+    source_toggle: Entity<selection::ToggleButton>,
+    source_switch: Entity<selection::ToggleSwitch>,
+    behavior_events: Vec<String>,
+    behavior_enabled: bool,
     dark: bool,
     checked: bool,
     radio: usize,
@@ -43,11 +49,48 @@ impl Gallery {
         let password = cx.new(|cx| PasswordBox::state(window, cx).placeholder("密码"));
         let editor = cx.new(|cx| RichEditBox::state(window, cx).placeholder("多行文本"));
         let slider = cx.new(|_| SliderState::new().min(0.).max(100.).default_value(35.));
+        let source_checkbox = cx.new(|cx| {
+            selection::CheckBox::new("原版三态 CheckBox", window, cx)
+                .with_state(selection::CheckBoxState::new(None, true))
+        });
+        let source_toggle = cx.new(|cx| {
+            selection::ToggleButton::new("原版三态 ToggleButton", window, cx).with_state(
+                selection::ToggleButtonState::new(selection::CheckedState::Unchecked, true),
+            )
+        });
+        let source_switch = cx.new(|cx| {
+            selection::ToggleSwitch::new(window, cx)
+                .header("原版 ToggleSwitch")
+                .content("开启", "关闭")
+        });
         let events = vec![
+            cx.subscribe(
+                &source_checkbox,
+                |view, _, event: &selection::SelectionEvent, cx| {
+                    view.record_behavior("CheckBox", event, cx);
+                },
+            ),
+            cx.subscribe(
+                &source_toggle,
+                |view, _, event: &selection::SelectionEvent, cx| {
+                    view.record_behavior("ToggleButton", event, cx);
+                },
+            ),
+            cx.subscribe(
+                &source_switch,
+                |view, _, event: &selection::SelectionEvent, cx| {
+                    view.record_behavior("ToggleSwitch", event, cx);
+                },
+            ),
             cx.subscribe(&text, |_, _, _: &InputEvent, cx| cx.notify()),
             cx.subscribe(&slider, |_, _, _: &SliderEvent, cx| cx.notify()),
         ];
         Self {
+            source_checkbox,
+            source_toggle,
+            source_switch,
+            behavior_events: Vec::new(),
+            behavior_enabled: true,
             ink: cx.new(|_| fluent_gpui::ink::InkCanvas::new()),
             dark: false,
             checked: false,
@@ -77,6 +120,18 @@ impl Gallery {
             calendar: cx.new(|cx| calendar::CalendarState::new(window, cx)),
             events,
         }
+    }
+    fn record_behavior(
+        &mut self,
+        name: &str,
+        event: &selection::SelectionEvent,
+        cx: &mut Context<Self>,
+    ) {
+        self.behavior_events.push(format!("{name} {event:?}"));
+        if self.behavior_events.len() > 16 {
+            self.behavior_events.remove(0);
+        }
+        cx.notify();
     }
     fn sync_material(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let theme = if self.dark { Theme::DARK } else { Theme::LIGHT };
@@ -175,10 +230,65 @@ impl Render for Gallery {
             }))
             .child(color_picker::ColorPicker::new(&self.color))
             .child(calendar::Calendar::new(&self.calendar));
+        let behavior_panel = stack_panel(Orientation::Vertical, 12.)
+            .child(theme.text_block("源码状态与事件", TextStyle::Subtitle))
+            .child(self.source_checkbox.clone())
+            .child(self.source_toggle.clone())
+            .child(self.source_switch.clone())
+            .child(format!(
+                "CheckBox {:?} / ToggleButton {:?} / Switch {}",
+                self.source_checkbox.read(cx).state().value(),
+                self.source_toggle.read(cx).state().value(),
+                self.source_switch.read(cx).state().value()
+            ))
+            .child(
+                wrap_panel(8.)
+                    .child(
+                        Button::new("behavior-enable")
+                            .label(if self.behavior_enabled {
+                                "禁用用户输入"
+                            } else {
+                                "启用用户输入"
+                            })
+                            .on_click(cx.listener(|view, _, _, cx| {
+                                view.behavior_enabled = !view.behavior_enabled;
+                                let enabled = view.behavior_enabled;
+                                view.source_checkbox
+                                    .update(cx, |control, cx| control.set_enabled(enabled, cx));
+                                view.source_toggle
+                                    .update(cx, |control, cx| control.set_enabled(enabled, cx));
+                                view.source_switch
+                                    .update(cx, |control, cx| control.set_enabled(enabled, cx));
+                                cx.notify();
+                            })),
+                    )
+                    .child(
+                        Button::new("behavior-null")
+                            .label("程序设为 Indeterminate")
+                            .on_click(cx.listener(|view, _, _, cx| {
+                                view.source_checkbox.update(cx, |control, cx| {
+                                    control.set_checked(selection::CheckedState::Indeterminate, cx)
+                                });
+                                view.source_toggle.update(cx, |control, cx| {
+                                    control.set_checked(selection::CheckedState::Indeterminate, cx)
+                                });
+                            })),
+                    )
+                    .child(
+                        Button::new("behavior-log-clear")
+                            .label("清空事件日志")
+                            .on_click(cx.listener(|view, _, _, cx| {
+                                view.behavior_events.clear();
+                                cx.notify();
+                            })),
+                    ),
+            )
+            .children(self.behavior_events.iter().cloned());
         let content = match self.tab {
             0 => input_panel,
             1 => selection_panel,
             2 => pickers_panel,
+            3 => behavior_panel,
             _ => stack_panel(Orientation::Vertical, 8.)
                 .child(fluent_gpui::ink::toolbar(&self.ink))
                 .child(self.ink.clone()),
@@ -203,6 +313,7 @@ impl Render for Gallery {
                         .child(tab::Tab::new().label("输入"))
                         .child(tab::Tab::new().label("选择"))
                         .child(tab::Tab::new().label("日期与颜色"))
+                        .child(tab::Tab::new().label("源码行为"))
                         .child(tab::Tab::new().label("手写"))
                         .on_click(cx.listener(|view, value: &usize, _, cx| {
                             view.tab = *value;

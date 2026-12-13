@@ -1,0 +1,1704 @@
+{
+  "schema": 1,
+  "note": "Original Vue handlers executed in a Node VM. DOM, sound, binding transport and pointer capture are mocked.",
+  "traces": [
+    {
+      "component": "CheckBox",
+      "name": "two-state click and event order",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "Unchecked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "three-state cycle",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {
+        "three": true
+      },
+      "steps": [
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": null,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": null
+            },
+            {
+              "name": "binding",
+              "value": null
+            },
+            {
+              "name": "Indeterminate"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "Unchecked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "programmatic null works in two-state mode",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "set",
+            "value": null
+          },
+          "state": null,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": null
+            },
+            {
+              "name": "binding",
+              "value": null
+            },
+            {
+              "name": "Indeterminate"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "disabled input and writable property",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "enabled",
+            "value": false
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "set",
+            "value": true
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "enabled",
+            "value": true
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "Unchecked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "space invokes once on release",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "keydown"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "repeat": true
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keyup"
+          },
+          "state": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "blur cancels pending space",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "keydown"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "blur"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup"
+          },
+          "state": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "disable cancels pending space",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "keydown"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "enabled",
+            "value": false
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "enabled",
+            "value": true
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup"
+          },
+          "state": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "Enter does not toggle",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "Enter"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "Enter"
+          },
+          "state": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "keyboard repeat is ignored",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "activate",
+            "repeat": true
+          },
+          "state": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "source updates are silent and unbind restores local",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "source",
+            "value": true
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "source",
+            "unbound": true
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "source",
+            "value": false
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "source",
+            "unbound": true
+          },
+          "state": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "CheckBox",
+      "name": "unchanged source preserves local override",
+      "source": "src/components/CheckBox.vue",
+      "sha256": "0dcc6f07d6027ecd45ce3c6311bf351315c9e9a3708002fad466e0417773185a",
+      "initial": {
+        "value": false
+      },
+      "steps": [
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsChecked",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "source",
+            "value": false
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "source",
+            "value": true
+          },
+          "state": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "ToggleButton",
+      "name": "three-state click sequence",
+      "source": "src/components/ToggleButton.vue",
+      "sha256": "3ef96010fb9c100797786fce4a107641cfbb010a41ae08cf6e53bb466ac2ab45",
+      "initial": {
+        "three": true
+      },
+      "steps": [
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": null,
+          "events": [
+            {
+              "name": "binding",
+              "value": null
+            },
+            {
+              "name": "Indeterminate"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "Unchecked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleButton",
+      "name": "null activates to false in two-state mode",
+      "source": "src/components/ToggleButton.vue",
+      "sha256": "3ef96010fb9c100797786fce4a107641cfbb010a41ae08cf6e53bb466ac2ab45",
+      "initial": {
+        "value": null
+      },
+      "steps": [
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "Unchecked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleButton",
+      "name": "source acknowledgement emits no duplicate",
+      "source": "src/components/ToggleButton.vue",
+      "sha256": "3ef96010fb9c100797786fce4a107641cfbb010a41ae08cf6e53bb466ac2ab45",
+      "initial": {
+        "value": false
+      },
+      "steps": [
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "Checked"
+            },
+            {
+              "name": "Click"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "source",
+            "value": true
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "source",
+            "value": false
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "Unchecked"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleButton",
+      "name": "disabled programmatic setter",
+      "source": "src/components/ToggleButton.vue",
+      "sha256": "3ef96010fb9c100797786fce4a107641cfbb010a41ae08cf6e53bb466ac2ab45",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "enabled",
+            "value": false
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "set",
+            "value": null
+          },
+          "state": null,
+          "events": [
+            {
+              "name": "binding",
+              "value": null
+            },
+            {
+              "name": "Indeterminate"
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "set",
+            "value": null
+          },
+          "state": null,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "click event order",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "wrapdown"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "wrapdown"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "update:modelValue",
+              "value": false
+            },
+            {
+              "name": "Toggled",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "programmatic setter remains enabled",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "enabled",
+            "value": false
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "set",
+            "value": true
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "source updates are silent",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "source",
+            "value": true
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "source",
+            "model": false
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "source"
+          },
+          "state": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "space repeat and blur",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "keydown"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "repeat": true
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "blur"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup"
+          },
+          "state": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "arrow Home End directions",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "ArrowRight"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "ArrowRight"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "ArrowDown"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "ArrowDown"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "update:modelValue",
+              "value": false
+            },
+            {
+              "name": "Toggled",
+              "value": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "End"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "End"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "Home"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "Home"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "update:modelValue",
+              "value": false
+            },
+            {
+              "name": "Toggled",
+              "value": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "ArrowUp"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "ArrowUp"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "ArrowLeft"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "ArrowLeft"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "update:modelValue",
+              "value": false
+            },
+            {
+              "name": "Toggled",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "RTL horizontal directions",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "rtl",
+            "value": true
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "ArrowLeft"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "ArrowLeft"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "ArrowRight"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "ArrowRight"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "update:modelValue",
+              "value": false
+            },
+            {
+              "name": "Toggled",
+              "value": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "ArrowUp"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "ArrowUp"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "keydown",
+            "key": "Home"
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "keyup",
+            "key": "Home"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "update:modelValue",
+              "value": false
+            },
+            {
+              "name": "Toggled",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "drag below and above midpoint",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "down",
+            "x": 100
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "move",
+            "x": 109
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "up"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "down",
+            "x": 100
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "move",
+            "x": 110
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "up"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "three pixel drag threshold",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "down",
+            "x": 100
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "move",
+            "x": 103
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "up"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "pointer cancellation and duplicate click",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "down",
+            "x": 10
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "move",
+            "x": 30
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "cancel"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "wrapdown"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "foreign pointer cannot finish drag",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "down",
+            "pointer": 1,
+            "x": 0
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "move",
+            "pointer": 2,
+            "x": 20
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "up",
+            "pointer": 2
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "move",
+            "pointer": 1,
+            "x": 20
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "up",
+            "pointer": 1
+          },
+          "state": true,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": true
+            },
+            {
+              "name": "binding",
+              "value": true
+            },
+            {
+              "name": "update:modelValue",
+              "value": true
+            },
+            {
+              "name": "Toggled",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "drag release from on state",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {
+        "value": true
+      },
+      "steps": [
+        {
+          "action": {
+            "kind": "down",
+            "x": 100
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "move",
+            "x": 90
+          },
+          "state": true,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "up"
+          },
+          "state": false,
+          "events": [
+            {
+              "name": "update:IsOn",
+              "value": false
+            },
+            {
+              "name": "binding",
+              "value": false
+            },
+            {
+              "name": "update:modelValue",
+              "value": false
+            },
+            {
+              "name": "Toggled",
+              "value": false
+            }
+          ]
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": []
+        }
+      ]
+    },
+    {
+      "component": "ToggleSwitch",
+      "name": "lost capture and disable cancel",
+      "source": "src/components/ToggleSwitch.vue",
+      "sha256": "4593532baa09d14002f97d0a85cb552fc2ee48bebf2e5bba881a064261b78b9b",
+      "initial": {},
+      "steps": [
+        {
+          "action": {
+            "kind": "down"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "capturelost"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "down"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "enabled",
+            "value": false
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "enabled",
+            "value": true
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "up"
+          },
+          "state": false,
+          "events": []
+        },
+        {
+          "action": {
+            "kind": "activate"
+          },
+          "state": false,
+          "events": []
+        }
+      ]
+    }
+  ]
+}

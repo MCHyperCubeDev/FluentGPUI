@@ -1,6 +1,6 @@
 # FluentGPUI 原生控件库
 
-逐项进度见 [控件清单](CONTROLS.md)，材质能力与限制见 [Windows 材质](MATERIALS.md)。当前迁移尚未完成。
+逐项进度见 [控件清单](CONTROLS.md)，材质能力与限制见 [Windows 材质](MATERIALS.md)。当前迁移尚未完成。源码特性见 [FEATURES](FEATURES.md)，逐项行为复刻与对照测试见 [BEHAVIOR](BEHAVIOR.md)。
 
 在仓库根目录使用支持 Rust 2024 的近期稳定版工具链。GPUI 0.2.2 使用原生窗口，运行示例需要图形会话。Linux 需要 Vulkan 驱动、字体、X11 或 Wayland 环境及开发库（包括 libxkbcommon-dev 和 libxkbcommon-x11-dev）。显示中文需要中文字体。
 

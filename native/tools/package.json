@@ -1,0 +1,16 @@
+{
+  "name": "fluent-gpui-parity-tools",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "check": "node feature-inventory.mjs --check && node selection-fixtures.mjs --check",
+    "generate": "node feature-inventory.mjs && node selection-fixtures.mjs"
+  },
+  "dependencies": {
+    "@babel/parser": "8.1.7",
+    "@vue/compiler-sfc": "3.5.47"
+  }
+}

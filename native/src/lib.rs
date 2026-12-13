@@ -7,6 +7,7 @@ pub mod layout;
 pub mod material;
 pub mod navigation;
 pub mod pickers;
+pub mod selection;
 pub use controls::init;
 mod markup;
 mod progress;

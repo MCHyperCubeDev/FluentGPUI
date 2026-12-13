@@ -30,11 +30,11 @@ adapted = {
 
     'TextBox':'TextBox / input::InputState', 'PasswordBox':'PasswordBox',
     'RichEditBox':'RichEditBox (plain multiline text, formatting commands pending)',
-    'CheckBox':'CheckBox (two states, indeterminate pending)', 'ToggleSwitch':'ToggleSwitch',
+    'CheckBox':'selection::CheckBox (source-derived three-state/event model, see BEHAVIOR.md)', 'ToggleSwitch':'selection::ToggleSwitch (source-derived input model, see BEHAVIOR.md)',
     'RadioButton':'RadioButton', 'RadioButtons':'RadioButtons', 'Slider':'Slider',
     'ComboBox':'ComboBox / SelectState', 'NumberBox':'NumberBox (numeric validation belongs to the view)',
     'DatePicker':'DatePicker', 'CalendarDatePicker':'date_picker::DatePicker', 'CalendarView':'CalendarView',
-    'ColorPicker':'ColorPicker', 'ToggleButton':'ToggleButton', 'DropDownButton':'DropDownButton',
+    'ColorPicker':'ColorPicker', 'ToggleButton':'selection::ToggleButton (source-derived checked state, inherited Button behavior incomplete)', 'DropDownButton':'DropDownButton',
     'HyperlinkButton':'HyperlinkButton', 'ListView':'ListView / ListDelegate',
     'ListBox':'list::List / ListDelegate', 'TableView':'TableView / TableDelegate',
     'TreeView':'TreeView / TreeState', 'ItemContainer':'ItemContainer',

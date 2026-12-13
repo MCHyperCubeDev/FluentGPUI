@@ -12,11 +12,8 @@ pub use crate::controls::breadcrumb::{
 };
 pub use crate::controls::button::Button as AppBarButton;
 pub use crate::controls::button::Toggle as AppBarToggleButton;
-pub use crate::controls::button::{
-    Button, DropdownButton as DropDownButton, Toggle as ToggleButton,
-};
+pub use crate::controls::button::{Button, DropdownButton as DropDownButton};
 pub use crate::controls::calendar::{Calendar as CalendarView, CalendarEvent, CalendarState};
-pub use crate::controls::checkbox::Checkbox as CheckBox;
 pub use crate::controls::color_picker::{ColorPicker, ColorPickerEvent, ColorPickerState};
 pub use crate::controls::date_picker::{DatePicker, DatePickerEvent, DatePickerState};
 pub use crate::controls::dialog::Dialog as ContentDialog;
@@ -35,7 +32,6 @@ pub use crate::controls::select::{
 };
 pub use crate::controls::slider::{Slider, SliderEvent, SliderState};
 pub use crate::controls::spinner::Spinner as ProgressRing;
-pub use crate::controls::switch::Switch as ToggleSwitch;
 pub use crate::controls::tab::{Tab as TabViewItem, TabBar as TabView};
 pub use crate::controls::table::{
     Column, Table as TableView, TableDelegate, TableEvent, TableState,
@@ -52,3 +48,8 @@ pub use crate::navigation::Frame;
 pub use crate::pickers::{Time, expander, info_badge, pager, rating, time_picker};
 pub use gpui::{img as image, svg as path_icon};
 pub use gpui_component::TitleBar;
+
+pub use crate::selection::{
+    CheckBox, CheckBoxState, CheckedState, SelectionEvent, SwitchKey, ToggleButton,
+    ToggleButtonState, ToggleSwitch, ToggleSwitchState,
+};

@@ -26,7 +26,7 @@
 | CaptureElement | 待移植 | — |
 | Case | 原生对应项 | containers::switch_presenter |
 | Chart | 原生对应项 | controls::chart (native chart types, Vue options not mapped) |
-| CheckBox | 原生对应项 | CheckBox (two states, indeterminate pending) |
+| CheckBox | 原生对应项 | selection::CheckBox (source-derived three-state/event model, see BEHAVIOR.md) |
 | ColorPicker | 原生对应项 | ColorPicker |
 | ColumnDefinition | 待移植 | — |
 | ComboBox | 原生对应项 | ComboBox / SelectState |
@@ -129,9 +129,9 @@
 | ThemeShadow | 原生对应项 | containers::theme_shadow |
 | TimePicker | 原生对应项 | pickers::time_picker (24h stepping) |
 | TitleBar | 原生对应项 | TitleBar |
-| ToggleButton | 原生对应项 | ToggleButton |
+| ToggleButton | 原生对应项 | selection::ToggleButton (source-derived checked state, inherited Button behavior incomplete) |
 | ToggleSplitButton | 原生对应项 | SplitButton::checked (parent-controlled) |
-| ToggleSwitch | 原生对应项 | ToggleSwitch |
+| ToggleSwitch | 原生对应项 | selection::ToggleSwitch (source-derived input model, see BEHAVIOR.md) |
 | ToolTip | 原生对应项 | ToolTip |
 | ToolTipService | 待移植 | — |
 | TreeView | 原生对应项 | TreeView / TreeState |
