@@ -26,7 +26,7 @@
 
 ## 对照用例如何产生
 
-`selection-fixtures.mjs` 用 Babel AST 找到原 Vue 文件中的处理函数，直接取出函数源码，再通过 Node 的 TypeScript 擦除功能执行。期望值没有由第二份 Rust 算法生成。生成文件记录完整 Vue 文件的 SHA256。
+`selection-fixtures.mjs` 用 Babel AST 找到原 Vue 文件中的处理函数，直接取出函数源码，再通过 Node 的 TypeScript 擦除功能执行。期望值没有由第二份 Rust 算法生成。生成文件记录完整 Vue 文件在换行规范化为 LF 后的 SHA256，以免 Windows 的 CRLF 检出改变对照结果。
 
 27 组用例共 116 次操作。Rust 测试逐操作比较状态、属性通知、绑定写入和语义事件顺序。任何一项不同都会报告控件、场景和步骤。
 

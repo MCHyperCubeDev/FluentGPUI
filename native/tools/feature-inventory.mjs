@@ -9,7 +9,7 @@ import {parse} from '@babel/parser';
 export const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 export function loadComponent(name) {
   const file=`src/components/${name}.vue`;
-  const source=fs.readFileSync(path.join(root,file),'utf8');
+  const source=fs.readFileSync(path.join(root,file),'utf8').replaceAll('\r\n','\n');
   const {descriptor,errors}=parseSfc(source,{filename:file});
   if(errors.length) throw new Error(`${file}: ${errors.join('\n')}`);
   const scripts=[descriptor.script,descriptor.scriptSetup].filter(Boolean).map(block=>({
@@ -120,7 +120,7 @@ export function generate() {
   execFileSync('git',['rev-parse','--verify',`${baseline}^{commit}`],{cwd:root,stdio:'pipe'});
   for(const control of controls) {
     const original=execFileSync('git',['show',`${baseline}:${control.source}`],{cwd:root});
-    if(createHash('sha256').update(original).digest('hex')!==control.sha256) {
+    if(createHash('sha256').update(original.toString('utf8').replaceAll('\r\n','\n')).digest('hex')!==control.sha256) {
       throw new Error(`${control.source} differs from baseline ${baseline}. Review the source change and update native/specs/baseline.json to its verified commit before regenerating contracts.`);
     }
   }
@@ -138,7 +138,7 @@ export function generate() {
   }
   const outputs=[['native/specs/source-contracts.json',JSON.stringify(data,null,2)+'\n'],['native/FEATURES.md',lines.join('\n')]];
   for(const [file,content] of outputs) {
-    if(process.argv.includes('--check')) {if(!fs.existsSync(path.join(root,file))||fs.readFileSync(path.join(root,file),'utf8')!==content)throw new Error(`${file} is stale`);}
+    if(process.argv.includes('--check')) {if(!fs.existsSync(path.join(root,file))||fs.readFileSync(path.join(root,file),'utf8').replaceAll('\r\n','\n')!==content)throw new Error(`${file} is stale`);}
     else fs.writeFileSync(path.join(root,file),content);
   }
   console.log(`${controls.length} controls, ${controls.reduce((n,c)=>n+c.props.length,0)} property declarations, ${controls.reduce((n,c)=>n+c.unresolved.length,0)} unresolved macro expressions`);

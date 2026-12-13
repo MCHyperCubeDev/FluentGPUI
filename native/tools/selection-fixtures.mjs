@@ -111,6 +111,6 @@ const traces=cases.map(([component,name,initial,actions])=>{
 });
 const output=JSON.stringify({schema:1,note:'Original Vue handlers executed in a Node VM. DOM, sound, binding transport and pointer capture are mocked.',traces},null,2)+'\n';
 const file=path.join(root,'native/specs/selection-traces.json');
-if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8')!==output)throw new Error('selection traces are stale');}
+if(process.argv.includes('--check')){if(fs.readFileSync(file,'utf8').replaceAll('\r\n','\n')!==output)throw new Error('selection traces are stale');}
 else fs.writeFileSync(file,output);
 console.log(`${traces.length} source traces, ${traces.reduce((n,t)=>n+t.steps.length,0)} operations`);
